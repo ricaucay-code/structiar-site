@@ -1,54 +1,144 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Structiar | Inspecciones con Tecnología</title>
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
-    <header class="hero">
-      <div class="container">
-        <img src="assets/logo-light.png" alt="Structiar logo" class="logo">
-        <h1>Inspecciones Técnicas con IA y Termografía</h1>
-        <p>Diagnósticos rápidos y precisos para construcción y minería en Quito y Ecuador.</p>
-        <a href="#servicios" class="cta-button">Ver servicios</a>
-      </div>
-    </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Structiar | Inspecciones térmicas e IA</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Calendly embed (solo si usarás Calendly) -->
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/logo-light.png" alt="Structiar" class="logo">
+        <span>Structiar</span>
+      </a>
+      <nav class="nav">
+        <a href="#servicios">Servicios</a>
+        <a href="#agenda">Agenda</a>
+        <a href="#pagos">Pagos</a>
+        <a href="contact.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
 
-    <section id="servicios" class="services">
-      <div class="container">
-        <h2>Nuestros Servicios</h2>
-        <div class="service-card">
-          <h3>Inspección Termográfica</h3>
-          <p>Detectamos fugas, puntos calientes y fallas en sistemas eléctricos y mecánicos usando cámaras térmicas Topdon.</p>
-          <span class="price">Desde $50</span>
-        </div>
-        <div class="service-card">
-          <h3>Escaneo LiDAR 3D</h3>
-          <p>Modelamos espacios en tres dimensiones con precisión milimétrica para proyectos de construcción y mantenimiento.</p>
-          <span class="price">Desde $120</span>
-        </div>
-        <div class="service-card">
-          <h3>Reportes Profesionales</h3>
-          <p>Entregamos informes claros con recomendaciones y evidencias digitales para que tomes decisiones informadas.</p>
-          <span class="price">Incluido</span>
-        </div>
+  <section class="hero">
+    <div class="container">
+      <h1>Hacemos visible lo invisible</h1>
+      <p>Inspecciones térmicas con TOPDON DUO + IA · Informe en 24–48h · Prioridad de riesgos y plan de acción.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#agenda">Agendar visita</a>
+        <a class="btn btn-outline" href="contact.html">Solicitar cotización</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="agenda" class="agenda">
-      <div class="container">
-        <h2>Agenda una visita técnica</h2>
-        <p>¿Necesitas un diagnóstico para tu edificio u operación minera? Coordina una inspección en la fecha y hora que más te convengan.</p>
-        <a href="#" class="cta-button">Próximamente</a>
-      </div>
-    </section>
+  <section id="servicios" class="section">
+    <div class="container grid-3">
+      <article class="card">
+        <h3>Residencial</h3>
+        <p>Humedad, aislamiento y seguridad eléctrica. Informe con imágenes térmicas anotadas.</p>
+      </article>
+      <article class="card">
+        <h3>Industrial Eléctrico</h3>
+        <p>Falsos contactos, sobrecargas y desbalance. Prioridades de intervención.</p>
+      </article>
+      <article class="card">
+        <h3>Mecánica / PV</h3>
+        <p>Motores y rodamientos; hotspots en paneles solares. Ahorro y continuidad operativa.</p>
+      </article>
+    </div>
+  </section>
 
-    <footer>
-      <div class="container">
-        <p>© 2025 Structiar. Todos los derechos reservados.</p>
+  <!-- AGENDA (Calendly o Google Calendar) -->
+  <section id="agenda" class="section alt">
+    <div class="container">
+      <h2>Agenda de visitas técnicas</h2>
+      <p class="muted">Reserva tu inspección en el horario disponible.</p>
+
+      <!-- Opción A: Calendly (reemplaza data-url con tu enlace) -->
+      <div class="calendly-inline-widget" data-url="https://calendly.com/TU-USUARIO/inspeccion-structiar" style="min-width:320px;height:680px;"></div>
+
+      <!-- Opción B (alternativa): Botón que abre Calendly popup
+      <button class="btn btn-primary" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/TU-USUARIO/inspeccion-structiar'});return false;">
+        Reservar con Calendly
+      </button>
+      -->
+
+      <!-- Opción C: Google Calendar (enlace para que el cliente añada la cita propuesta)
+      <p class="muted">¿Prefieres Google Calendar? Te proponemos un horario y te enviamos invitación.</p>
+      -->
+    </div>
+  </section>
+
+  <!-- PAGOS -->
+  <section id="pagos" class="section">
+    <div class="container">
+      <h2>Pagos online</h2>
+      <p class="muted">Elige tu método favorito. Emitimos factura electrónica.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Stripe (Checkout)</h3>
+          <p>Pago con tarjeta mediante Stripe.</p>
+          <!-- Reemplaza por tu enlace de Stripe Checkout -->
+          <a class="btn btn-primary" href="https://checkout.stripe.com/c/pay/TU_ENLACE_CHECKOUT" target="_blank" rel="noopener">Pagar con Stripe</a>
+          <small class="muted">Seguridad PCI-DSS gestionada por Stripe.</small>
+        </div>
+
+        <div class="card">
+          <h3>PayPal</h3>
+          <p>Pago rápido con PayPal.</p>
+          <div id="paypal-button-container"></div>
+          <small class="muted">Requiere cuenta PayPal del cliente.</small>
+        </div>
       </div>
-    </footer>
-  </body>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Structiar</strong><br>
+        Quito, Ecuador<br>
+        <a href="mailto:contacto@structiar.com">contacto@structiar.com</a>
+      </div>
+      <div>
+        <a href="contact.html">Contacto</a><br>
+        <a href="#agenda">Agenda</a><br>
+        <a href="#pagos">Pagos</a>
+      </div>
+      <div class="muted small">Diagnóstico técnico preliminar; no sustituye peritaje legal. © <span id="y"></span> Structiar.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Año dinámico
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- PayPal Smart Buttons (reemplaza TU_CLIENT_ID) -->
+  <script src="https://www.paypal.com/sdk/js?client-id=TU_CLIENT_ID&currency=USD" data-sdk-integration-source="button-factory"></script>
+  <script>
+    if (window.paypal) {
+      paypal.Buttons({
+        style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'paypal' },
+        createOrder: function(data, actions) {
+          return actions.order.create({
+            purchase_units: [{ amount: { currency_code: 'USD', value: '50.00' }, description: 'Inspección básica Structiar' }]
+          });
+        },
+        onApprove: function(data, actions) {
+          return actions.order.capture().then(function(details) {
+            alert('Pago completado por ' + details.payer.name.given_name);
+            // TODO: Notificar a tu backend o enviar email de confirmación
+          });
+        }
+      }).render('#paypal-button-container');
+    }
+  </script>
+</body>
 </html>
