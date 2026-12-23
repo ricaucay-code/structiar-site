@@ -1,0 +1,9 @@
+# Cabeceras de seguridad (Netlify y Cloudflare Pages leen este archivo automáticamente).
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://assets.calendly.com; style-src 'self' https://assets.calendly.com; img-src 'self' data: https:; frame-src https://calendly.com; connect-src 'self'; font-src 'self' https://assets.calendly.com; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin

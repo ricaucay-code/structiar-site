@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Structiar | Inspecciones térmicas e IA</title>
+  <!-- Seguridad: solo se cargan recursos propios y de Calendly (sin scripts en línea). Stripe y PayPal se abren en su propia página. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://assets.calendly.com; style-src 'self' https://assets.calendly.com; img-src 'self' data: https:; frame-src https://calendly.com; connect-src 'self'; font-src 'self' https://assets.calendly.com; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="stylesheet" href="styles.css" />
   <!-- Calendly embed (solo si usarás Calendly) -->
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
@@ -20,7 +23,7 @@
         <a href="#servicios">Servicios</a>
         <a href="#agenda">Agenda</a>
         <a href="#pagos">Pagos</a>
-        <a href="contact.html">Contacto</a>
+        <a href="mailto:contacto@structiar.com">Contacto</a>
       </nav>
     </div>
   </header>
@@ -31,7 +34,7 @@
       <p>Inspecciones térmicas con TOPDON DUO + IA · Informe en 24–48h · Prioridad de riesgos y plan de acción.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#agenda">Agendar visita</a>
-        <a class="btn btn-outline" href="contact.html">Solicitar cotización</a>
+        <a class="btn btn-outline" href="mailto:contacto@structiar.com?subject=Cotizaci%C3%B3n%20Structiar">Solicitar cotización</a>
       </div>
     </div>
   </section>
@@ -60,13 +63,8 @@
       <p class="muted">Reserva tu inspección en el horario disponible.</p>
 
       <!-- Opción A: Calendly (reemplaza data-url con tu enlace) -->
-      <div class="calendly-inline-widget" data-url="https://calendly.com/TU-USUARIO/inspeccion-structiar" style="min-width:320px;height:680px;"></div>
+      <div class="calendly-inline-widget agenda-widget" data-url="https://calendly.com/TU-USUARIO/inspeccion-structiar"></div>
 
-      <!-- Opción B (alternativa): Botón que abre Calendly popup
-      <button class="btn btn-primary" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/TU-USUARIO/inspeccion-structiar'});return false;">
-        Reservar con Calendly
-      </button>
-      -->
 
       <!-- Opción C: Google Calendar (enlace para que el cliente añada la cita propuesta)
       <p class="muted">¿Prefieres Google Calendar? Te proponemos un horario y te enviamos invitación.</p>
@@ -85,14 +83,16 @@
           <h3>Stripe (Checkout)</h3>
           <p>Pago con tarjeta mediante Stripe.</p>
           <!-- Reemplaza por tu enlace de Stripe Checkout -->
-          <a class="btn btn-primary" href="https://checkout.stripe.com/c/pay/TU_ENLACE_CHECKOUT" target="_blank" rel="noopener">Pagar con Stripe</a>
+          <a class="btn btn-primary" href="https://checkout.stripe.com/c/pay/TU_ENLACE_CHECKOUT" target="_blank" rel="noopener noreferrer">Pagar con Stripe</a>
           <small class="muted">Seguridad PCI-DSS gestionada por Stripe.</small>
         </div>
 
         <div class="card">
           <h3>PayPal</h3>
           <p>Pago rápido con PayPal.</p>
-          <div id="paypal-button-container"></div>
+          <!-- Enlace de pago de PayPal: el precio se fija en tu cuenta PayPal, no en esta página.
+               Reemplaza TU_ENLACE_PAYPAL por el enlace creado en PayPal (Pagos con enlace / Botón alojado). -->
+          <a class="btn btn-primary" href="https://www.paypal.com/ncp/payment/TU_ENLACE_PAYPAL" target="_blank" rel="noopener noreferrer">Pagar con PayPal</a>
           <small class="muted">Requiere cuenta PayPal del cliente.</small>
         </div>
       </div>
@@ -107,7 +107,7 @@
         <a href="mailto:contacto@structiar.com">contacto@structiar.com</a>
       </div>
       <div>
-        <a href="contact.html">Contacto</a><br>
+        <a href="mailto:contacto@structiar.com">Contacto</a><br>
         <a href="#agenda">Agenda</a><br>
         <a href="#pagos">Pagos</a>
       </div>
@@ -115,30 +115,6 @@
     </div>
   </footer>
 
-  <script>
-    // Año dinámico
-    document.getElementById('y').textContent = new Date().getFullYear();
-  </script>
-
-  <!-- PayPal Smart Buttons (reemplaza TU_CLIENT_ID) -->
-  <script src="https://www.paypal.com/sdk/js?client-id=TU_CLIENT_ID&currency=USD" data-sdk-integration-source="button-factory"></script>
-  <script>
-    if (window.paypal) {
-      paypal.Buttons({
-        style: { layout: 'vertical', color: 'gold', shape: 'rect', label: 'paypal' },
-        createOrder: function(data, actions) {
-          return actions.order.create({
-            purchase_units: [{ amount: { currency_code: 'USD', value: '50.00' }, description: 'Inspección básica Structiar' }]
-          });
-        },
-        onApprove: function(data, actions) {
-          return actions.order.capture().then(function(details) {
-            alert('Pago completado por ' + details.payer.name.given_name);
-            // TODO: Notificar a tu backend o enviar email de confirmación
-          });
-        }
-      }).render('#paypal-button-container');
-    }
-  </script>
+  <script src="main.js" defer></script>
 </body>
 </html>
